@@ -122,7 +122,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 20px;
     padding-bottom: 22px;
     border-bottom: 1px solid var(--line);
 }
@@ -138,6 +138,12 @@ body {
 .logo span {
     margin-left: 4px;
     color: var(--cyan);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
 .system-status {
@@ -156,6 +162,35 @@ body {
     background: var(--cyan);
     box-shadow: 0 0 12px var(--cyan);
     animation: pulse 1.8s ease-in-out infinite;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #42f5ff70;
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: .7px;
+    text-decoration: none;
+    transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.back-button span {
+    color: var(--pink);
+    font-size: 13px;
+}
+
+.back-button:hover {
+    background: var(--cyan);
+    color: var(--bg);
+    box-shadow: 0 0 16px #42f5ff40;
+}
+
+.back-button:hover span {
+    color: var(--bg);
 }
 
 .profile-header {
@@ -403,17 +438,21 @@ body {
     }
 }
 
-@media (max-width: 520px) {
-    body {
-        padding: 28px 16px;
-    }
-
+@media (max-width: 650px) {
     .header {
         align-items: flex-start;
     }
 
-    .system-status {
-        font-size: 8px;
+    .header-actions {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 28px 16px;
     }
 
     .profile-header {
